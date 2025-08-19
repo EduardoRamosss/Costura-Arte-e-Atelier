@@ -1,0 +1,129 @@
+/* Fontes elegantes */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Quicksand:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  color: #333;
+  background: #faf7f2;
+  /* efeito de fundo costura: linhas pontilhadas diagonais */
+  background-image: repeating-linear-gradient(
+    45deg,
+    #f3ece6 0,
+    #f3ece6 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* ----- Cabeçalho ----- */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* separa logo, titulo e contato */
+  gap:2.5rem; /* mais espaço entre os blocos */
+  padding: 2rem 3rem; /* aumenta o respiro geral */
+  background: linear-gradient(135deg, #f2e6d9, #f9f5f1);
+  border-bottom: 3px dashed #c7a17a; /* detalhe costura */
+}
+
+/* Logo maior e mais destacada */
+header .logo img {
+  height: 100px; /* antes 70px */
+  width: auto;
+  border-radius: 30%;
+  border: 3px dashed #c7a17a; /* detalhe costura na logo */
+  background: #fff;
+  padding: 8px; /* mais respiro dentro da borda */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+/* Título central */
+header .titulo {
+  text-align: center;
+  flex: 1; /* garante que fique centralizado */
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem; /* um pouco maior */
+  margin-bottom: 0.5rem;
+  color: #5c3d2e;
+}
+
+header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Contato no lado direito */
+header .contato {
+  text-align: right;
+  font-size: 1rem;
+  color: #5c3d2e;
+  line-height: 1.6;
+}
+
+header .contato p {
+  margin: 1px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1px;
+}
+
+/* ----- Catálogo ----- */
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 3rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ----- Cards ----- */
+.card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.card img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background: repeating-linear-gradient(
+    45deg,
+    #fdfdfd,
+    #fdfdfd 10px,
+    #f7f2ec 10px,
+    #f7f2ec 20px
+  );
+  padding: 1rem;
+}
+
+/* ----- Informações ----- */
+.info {
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #5c3d2e;
+}
+
+.info p {
+  font-size: 0.95rem;
+  color: #555;
+}
