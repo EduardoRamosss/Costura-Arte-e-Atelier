@@ -1,6 +1,10 @@
 /* Fontes elegantes */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Quicksand:wght@400;600&display=swap');
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: 'Quicksand', sans-serif;
@@ -19,65 +23,67 @@ body {
 /* ----- Cabeçalho ----- */
 header {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between; /* separa logo, titulo e contato */
-  gap:2.5rem; /* mais espaço entre os blocos */
-  padding: 2rem 3rem; /* aumenta o respiro geral */
+  padding: 1.5rem;
   background: linear-gradient(135deg, #f2e6d9, #f9f5f1);
   border-bottom: 3px dashed #c7a17a; /* detalhe costura */
+  text-align: center;
 }
 
 /* Logo maior e mais destacada */
 header .logo img {
-  height: 100px; /* antes 70px */
+  height: 80px;
   width: auto;
   border-radius: 30%;
   border: 3px dashed #c7a17a; /* detalhe costura na logo */
   background: #fff;
   padding: 8px; /* mais respiro dentro da borda */
   box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+  margin-bottom: 1rem;
 }
 
 /* Título central */
 header .titulo {
   text-align: center;
-  flex: 1; /* garante que fique centralizado */
+  margin-bottom: 1rem;
 }
 
 header h1 {
   font-family: 'Playfair Display', serif;
-  font-size: 4rem; /* um pouco maior */
+  font-size: 2.2rem;
   margin-bottom: 0.5rem;
   color: #5c3d2e;
 }
 
 header p {
-  font-size: 1.2rem;
+  font-size: 1rem;
   opacity: 0.9;
+  margin: 0.3rem 0;
 }
 
 /* Contato no lado direito */
 header .contato {
-  text-align: right;
-  font-size: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
   color: #5c3d2e;
   line-height: 1.6;
 }
 
 header .contato p {
-  margin: 1px 0;
+  margin: 5px 0;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 1px;
+  justify-content: center;
+  gap: 5px;
 }
 
 /* ----- Catálogo ----- */
 .catalogo {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  padding: 3rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
   max-width: 1200px;
   margin: auto;
 }
@@ -85,20 +91,20 @@ header .contato p {
 /* ----- Cards ----- */
 .card {
   background: white;
-  border-radius: 20px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
 }
 
 .card img {
   width: 100%;
-  height: 300px;
+  height: 250px;
   object-fit: contain;
   background: repeating-linear-gradient(
     45deg,
@@ -112,18 +118,94 @@ header .contato p {
 
 /* ----- Informações ----- */
 .info {
-  padding: 1.2rem;
+  padding: 1rem;
   text-align: center;
 }
 
 .info h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   margin-bottom: 0.5rem;
   color: #5c3d2e;
 }
 
 .info p {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: #555;
+  margin: 0.3rem 0;
+}
+
+/* Media Queries para tablets */
+@media (min-width: 768px) {
+  header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    text-align: left;
+    padding: 2rem;
+  }
+  
+  header .logo {
+    flex: 0 0 auto;
+  }
+  
+  header .titulo {
+    flex: 1;
+    margin-bottom: 0;
+  }
+  
+  header .contato {
+    flex: 0 0 100%;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  
+  .catalogo {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    padding: 2rem;
+  }
+  
+  header h1 {
+    font-size: 2.8rem;
+  }
+}
+
+/* Media Queries para desktop */
+@media (min-width: 1024px) {
+  header {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 2rem 3rem;
+  }
+  
+  header .contato {
+    flex: 0 0 auto;
+    text-align: right;
+    margin-top: 0;
+  }
+  
+  .catalogo {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 3rem;
+  }
+  
+  header h1 {
+    font-size: 3.5rem;
+  }
+  
+  header .logo img {
+    height: 100px;
+  }
+}
+
+/* Media Query para telas muito grandes */
+@media (min-width: 1200px) {
+  header h1 {
+    font-size: 4rem;
+  }
+  
+  .catalogo {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
 }
